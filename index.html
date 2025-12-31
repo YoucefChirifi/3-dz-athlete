@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DZ Athlete - Club de Fitness & Multi-sports</title>
+    <!-- Favicon (onglet) : icône haltère gradient -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%' y1='0%' x2='100%' y2='100%'%3E%3Cstop offset='0%' stop-color='%23ff6b00'/%3E%3Cstop offset='100%' stop-color='%23e53e3e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='6' y='6' width='52' height='52' rx='14' fill='%2314161f'/%3E%3Cpath d='M18 30h6v-2c0-1.1.9-2 2-2h12c1.1 0 2 .9 2 2v2h6c1.1 0 2 .9 2 2v4c0 1.1-.9 2-2 2h-6v2c0 1.1-.9 2-2 2H26c-1.1 0-2-.9-2-2v-2h-6c-1.1 0-2-.9-2-2v-4c0-1.1.9-2 2-2Zm8 0h12v-2H26v2Zm12 8v-2H26v2h14Zm-20-2h4v-4h-4v4Zm28-4h-4v4h4v-4Z' fill='url(%23g)'/%3E%3C/svg%3E" />
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Police Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff9800;
+            --secondary: #e53e3e;
+            --accent: #f6ad55;
+            --neon-orange: #ff6b00;
+            --dark-bg: #0a0a0f;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(ellipse at 20% 0%, rgba(255, 152, 0, 0.08) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 100%, rgba(229, 62, 62, 0.06) 0%, transparent 40%),
+                        #0a0a0f;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f1a 100%);
+        }
+
+        .brand-mark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #ff6b00, #e53e3e);
+            color: #fff;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            box-shadow: 0 10px 28px rgba(229, 62, 62, 0.35);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .neon-glow {
+            box-shadow: 0 0 40px rgba(255, 107, 0, 0.3), 0 0 80px rgba(255, 107, 0, 0.1);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #ff9800 0%, #ff6b00 50%, #e53e3e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .accent-line {
+            height: 4px;
+            width: 60px;
+            background: linear-gradient(90deg, #ff9800, #e53e3e);
+            border-radius: 2px;
+        }
+        
+        .floating-badge {
+            animation: floatBadge 4s ease-in-out infinite;
+        }
+        
+        @keyframes floatBadge {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+        
+        .pulse-ring {
+            animation: pulseRing 2s ease-out infinite;
+        }
+        
+        @keyframes pulseRing {
+            0% { box-shadow: 0 0 0 0 rgba(255, 152, 0, 0.5); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 152, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 152, 0, 0); }
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(255, 152, 0, 0.2), 0 0 0 1px rgba(255, 152, 0, 0.3);
+        }
+        
+        .grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            mix-blend-mode: overlay;
+            z-index: 1;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, rgba(255, 152, 0, 0.1) 0%, rgba(229, 62, 62, 0.05) 100%);
+            border: 1px solid rgba(255, 152, 0, 0.2);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            transition: background-color 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #f57c00;
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+            transition: background-color 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #c53030;
+        }
+        
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .product-card {
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .section-divider {
+            height: 3px;
+            width: 80px;
+            background: var(--primary);
+            margin: 20px auto;
+        }
+        
+        /* Responsive improvements */
+        @media (max-width: 768px) {
+            .container {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            
+            h1, h2 {
+                font-size: 1.75rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1, h2 {
+                font-size: 1.5rem;
+            }
+            
+            .grid {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-100 bg-gray-900 relative">
+    <div class="grain"></div>
+    
+    <!-- Top announcement bar -->
+    <div class="bg-gradient-to-r from-orange-600 via-red-500 to-orange-600 text-white py-2 relative z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-center gap-4 text-sm font-medium">
+                <span class="flex items-center gap-2">
+                    <span class="w-2 h-2 bg-white rounded-full animate-pulse"></span>
+                    <span>🔥 Offre Nouvel An : -30% sur tous les abonnements jusqu'au 15 janvier !</span>
+                </span>
+                <a href="#abonnements" class="hidden sm:inline-flex items-center gap-1 bg-white/20 hover:bg-white/30 px-3 py-1 rounded-full transition">
+                    En profiter <i class="fas fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 bg-gray-900/80 backdrop-blur-xl border-b border-white/5">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="brand-mark neon-glow pulse-ring" aria-hidden="true">DZ</div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gradient">DZ Athlete</h1>
+                        <p class="text-xs text-gray-400 tracking-wider uppercase">Elite Fitness Club</p>
+                    </div>
+                </div>
+                
+                <!-- Menu desktop -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#accueil" class="font-medium text-orange-400 hover:text-orange-300 transition">Accueil</a>
+                    <a href="#sports" class="font-medium text-gray-300 hover:text-orange-400 transition">Sports</a>
+                    <a href="#abonnements" class="font-medium text-gray-300 hover:text-orange-400 transition">Abonnements</a>
+                    <a href="#apropos" class="font-medium text-gray-300 hover:text-orange-400 transition">Équipe</a>
+                    <a href="#contact" class="font-medium text-gray-300 hover:text-orange-400 transition">Contact</a>
+                </div>
+                
+                <!-- Contact info -->
+                <div class="hidden lg:flex items-center space-x-4">
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-phone text-orange-500"></i>
+                        <span class="text-sm text-gray-300">+213 555 123 456</span>
+                    </div>
+                </div>
+                
+                <!-- Menu mobile -->
+                <button id="mobile-menu-button" class="md:hidden text-gray-300">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            
+            <!-- Menu mobile déroulant -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 space-y-4 pb-4 bg-gray-700 rounded-lg p-4">
+                <a href="#accueil" class="block font-medium text-orange-400">Accueil</a>
+                <a href="#sports" class="block font-medium text-gray-300">Sports</a>
+                <a href="#abonnements" class="block font-medium text-gray-300">Abonnements</a>
+                <a href="#apropos" class="block font-medium text-gray-300">Équipe</a>
+                <a href="#contact" class="block font-medium text-gray-300">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Section Hero -->
+    <section id="accueil" class="relative overflow-hidden min-h-screen flex items-center">
+        <!-- Background effects -->
+        <div class="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800"></div>
+        <div class="absolute top-20 left-10 w-96 h-96 bg-orange-500/20 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 right-10 w-80 h-80 bg-red-500/15 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border border-orange-500/10 rounded-full"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-orange-500/5 rounded-full"></div>
+        
+        <div class="container mx-auto px-4 py-20 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2 space-y-8">
+                    <!-- Badge -->
+                    <div class="inline-flex items-center gap-2 bg-orange-500/10 border border-orange-500/30 rounded-full px-4 py-2">
+                        <span class="w-2 h-2 bg-orange-500 rounded-full animate-pulse"></span>
+                        <span class="text-orange-400 text-sm font-semibold tracking-wide">N°1 en Algérie depuis 2015</span>
+                    </div>
+                    
+                    <h2 class="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight">
+                        Dépasse tes <br>
+                        <span class="text-gradient">limites</span> avec nous
+                    </h2>
+                    
+                    <p class="text-xl text-gray-300 max-w-xl leading-relaxed">
+                        Un abonnement unique, des dizaines de sports et cours collectifs, des coachs certifiés et une ambiance motivante pour progresser toute l'année.
+                    </p>
+                    
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#sports" class="group bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white font-semibold py-4 px-8 rounded-xl text-center transition-all duration-300 shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 hover:-translate-y-1">
+                            <span class="flex items-center justify-center gap-2">
+                                Commencer maintenant
+                                <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                            </span>
+                        </a>
+                        <a href="#abonnements" class="group glass-card hover:bg-white/10 text-white font-semibold py-4 px-8 rounded-xl text-center transition-all duration-300">
+                            <span class="flex items-center justify-center gap-2">
+                                <i class="fas fa-play-circle text-orange-400"></i>
+                                Voir les plans
+                            </span>
+                        </a>
+                    </div>
+                    
+                    <!-- Quick stats -->
+                    <div class="flex flex-wrap gap-8 pt-4">
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-gradient">1500+</p>
+                            <p class="text-gray-400 text-sm">Membres actifs</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-gradient">15+</p>
+                            <p class="text-gray-400 text-sm">Coachs experts</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-gradient">98%</p>
+                            <p class="text-gray-400 text-sm">Satisfaction</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2 flex justify-center">
+                    <div class="relative">
+                        <!-- Main image -->
+                        <div class="relative z-10">
+                            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                                 alt="Athlètes en entraînement" 
+                                 class="rounded-3xl shadow-2xl w-full max-w-lg mx-auto border border-white/10">
+                            <div class="absolute inset-0 rounded-3xl bg-gradient-to-t from-gray-900/60 via-transparent to-transparent"></div>
+                        </div>
+                        
+                        <!-- Floating cards -->
+                        <div class="absolute -bottom-6 -left-6 glass-card p-5 rounded-2xl shadow-2xl floating-badge z-20">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-500 rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-medal text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-white">Coachs certifiés</p>
+                                    <p class="text-sm text-gray-400">Suivi personnalisé</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="absolute -top-4 -right-4 glass-card p-4 rounded-2xl shadow-2xl floating-badge z-20" style="animation-delay: 1s;">
+                            <div class="flex items-center gap-2">
+                                <div class="flex -space-x-2">
+                                    <div class="w-8 h-8 rounded-full bg-orange-500 border-2 border-gray-900"></div>
+                                    <div class="w-8 h-8 rounded-full bg-red-500 border-2 border-gray-900"></div>
+                                    <div class="w-8 h-8 rounded-full bg-yellow-500 border-2 border-gray-900"></div>
+                                </div>
+                                <p class="text-sm text-gray-300"><span class="text-white font-bold">+250</span> ce mois</p>
+                            </div>
+                        </div>
+                        
+                        <div class="absolute top-1/2 -right-8 glass-card p-4 rounded-2xl shadow-2xl hidden lg:block z-20">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-fire text-orange-500 text-2xl"></i>
+                                <div>
+                                    <p class="text-2xl font-bold text-white">24/7</p>
+                                    <p class="text-xs text-gray-400">Accès libre</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+            <a href="#sports" class="text-gray-400 hover:text-orange-400 transition">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Stats Band -->
+    <section class="relative z-20 -mt-8">
+        <div class="container mx-auto px-4">
+            <div class="glass-card rounded-3xl p-8 grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="text-center p-4 stat-card rounded-2xl">
+                    <i class="fas fa-dumbbell text-orange-400 text-3xl mb-3"></i>
+                    <p class="text-4xl font-bold text-white">2000</p>
+                    <p class="text-gray-400">m² d'espace</p>
+                </div>
+                <div class="text-center p-4 stat-card rounded-2xl">
+                    <i class="fas fa-calendar-check text-orange-400 text-3xl mb-3"></i>
+                    <p class="text-4xl font-bold text-white">50+</p>
+                    <p class="text-gray-400">Cours/semaine</p>
+                </div>
+                <div class="text-center p-4 stat-card rounded-2xl">
+                    <i class="fas fa-trophy text-orange-400 text-3xl mb-3"></i>
+                    <p class="text-4xl font-bold text-white">9</p>
+                    <p class="text-gray-400">Ans d'expérience</p>
+                </div>
+                <div class="text-center p-4 stat-card rounded-2xl">
+                    <i class="fas fa-star text-orange-400 text-3xl mb-3"></i>
+                    <p class="text-4xl font-bold text-white">4.9</p>
+                    <p class="text-gray-400">Note moyenne</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Sports -->
+    <section id="sports" class="py-20 bg-transparent">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 bg-orange-500/10 border border-orange-500/30 rounded-full px-4 py-2 mb-6">
+                    <i class="fas fa-fire text-orange-400"></i>
+                    <span class="text-orange-400 text-sm font-semibold">Nos disciplines</span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 text-white">Sports et activités <span class="text-gradient">proposés</span></h2>
+                <div class="accent-line mx-auto mb-6"></div>
+                <p class="text-gray-300 max-w-2xl mx-auto text-lg">Un programme complet pour progresser : musculation, cardio, cours collectifs et bien-être dans une seule et même adhésion.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Carte 1 -->
+                <div class="glass-card rounded-3xl overflow-hidden card-hover group">
+                    <div class="h-48 bg-gradient-to-br from-orange-500/20 to-red-500/10 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900/50 to-transparent"></div>
+                        <i class="fas fa-dumbbell text-orange-500 text-6xl relative z-10 group-hover:scale-110 transition-transform duration-300"></i>
+                        <div class="absolute top-4 right-4 bg-orange-500/20 text-orange-400 text-xs font-bold px-3 py-1 rounded-full">Populaire</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-white group-hover:text-orange-400 transition">Musculation & Force</h3>
+                        <p class="text-gray-400 mb-4">Plateaux libres, machines guidées, coaching personnalisé pour progresser en sécurité.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-orange-400 font-semibold flex items-center gap-2">
+                                <i class="fas fa-infinity"></i> Accès illimité
+                            </span>
+                            <i class="fas fa-arrow-right text-gray-600 group-hover:text-orange-400 group-hover:translate-x-1 transition-all"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Carte 2 -->
+                <div class="glass-card rounded-3xl overflow-hidden card-hover group">
+                    <div class="h-48 bg-gradient-to-br from-red-500/20 to-orange-500/10 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900/50 to-transparent"></div>
+                        <i class="fas fa-running text-orange-500 text-6xl relative z-10 group-hover:scale-110 transition-transform duration-300"></i>
+                        <div class="absolute top-4 right-4 bg-red-500/20 text-red-400 text-xs font-bold px-3 py-1 rounded-full">Intense</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-white group-hover:text-orange-400 transition">Cardio & HIIT</h3>
+                        <p class="text-gray-400 mb-4">Cours collectifs intensifs, circuit training, tapis, rameurs et vélos connectés.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-orange-400 font-semibold flex items-center gap-2">
+                                <i class="fas fa-calendar-day"></i> Sessions quotidiennes
+                            </span>
+                            <i class="fas fa-arrow-right text-gray-600 group-hover:text-orange-400 group-hover:translate-x-1 transition-all"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Carte 3 -->
+                <div class="glass-card rounded-3xl overflow-hidden card-hover group">
+                    <div class="h-48 bg-gradient-to-br from-green-500/20 to-teal-500/10 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900/50 to-transparent"></div>
+                        <i class="fas fa-spa text-green-400 text-6xl relative z-10 group-hover:scale-110 transition-transform duration-300"></i>
+                        <div class="absolute top-4 right-4 bg-green-500/20 text-green-400 text-xs font-bold px-3 py-1 rounded-full">Zen</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-white group-hover:text-green-400 transition">Bien-être & Mobilité</h3>
+                        <p class="text-gray-400 mb-4">Yoga, stretching, Pilates, mobilité articulaire pour récupérer et éviter les blessures.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-green-400 font-semibold flex items-center gap-2">
+                                <i class="fas fa-users"></i> Petits groupes
+                            </span>
+                            <i class="fas fa-arrow-right text-gray-600 group-hover:text-green-400 group-hover:translate-x-1 transition-all"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Carte 4 -->
+                <div class="glass-card rounded-3xl overflow-hidden card-hover group">
+                    <div class="h-48 bg-gradient-to-br from-purple-500/20 to-pink-500/10 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900/50 to-transparent"></div>
+                        <i class="fas fa-users text-purple-400 text-6xl relative z-10 group-hover:scale-110 transition-transform duration-300"></i>
+                        <div class="absolute top-4 right-4 bg-purple-500/20 text-purple-400 text-xs font-bold px-3 py-1 rounded-full">Team</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-white group-hover:text-purple-400 transition">Sports collectifs</h3>
+                        <p class="text-gray-400 mb-4">Bootcamps, boxe, cross training et challenges hebdomadaires pour rester motivé.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-purple-400 font-semibold flex items-center gap-2">
+                                <i class="fas fa-heart"></i> Communauté
+                            </span>
+                            <i class="fas fa-arrow-right text-gray-600 group-hover:text-purple-400 group-hover:translate-x-1 transition-all"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 relative overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 bg-orange-500/10 border border-orange-500/30 rounded-full px-4 py-2 mb-6">
+                    <i class="fas fa-quote-left text-orange-400"></i>
+                    <span class="text-orange-400 text-sm font-semibold">Ils nous font confiance</span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 text-white">Ce que disent nos <span class="text-gradient">membres</span></h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="glass-card rounded-3xl p-8 card-hover">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-orange-400"></i>
+                        <i class="fas fa-star text-orange-400"></i>
+                        <i class="fas fa-star text-orange-400"></i>
+                        <i class="fas fa-star text-orange-400"></i>
+                        <i class="fas fa-star text-orange-400"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">"Meilleur club d'Alger ! Les coachs sont incroyables et l'ambiance est vraiment motivante. J'ai perdu 15kg en 6 mois."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center text-white font-bold">KM</div>
+                        <div>
+                            <p class="font-bold text-white">Karim M.</p>
+                            <p class="text-gray-400 text-sm">Membre depuis 2 ans</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="glass-card rounded-3xl p-8 card-hover">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-orange-400"></i>
+                        <i class="fas fa-star text-orange-400"></i>
+                        <i class="fas fa-star text-orange-400"></i>
+                        <i class="fas fa-star text-orange-400"></i>
+                        <i class="fas fa-star text-orange-400"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">"Les cours de yoga m'ont changé la vie. Personnel attentif et équipements top niveau. Je recommande !"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-green-500 to-teal-500 flex items-center justify-center text-white font-bold">SB</div>
+                        <div>
+                            <p class="font-bold text-white">Sarah B.</p>
+                            <p class="text-gray-400 text-sm">Membre depuis 1 an</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="glass-card rounded-3xl p-8 card-hover">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-orange-400"></i>
+                        <i class="fas fa-star text-orange-400"></i>
+                        <i class="fas fa-star text-orange-400"></i>
+                        <i class="fas fa-star text-orange-400"></i>
+                        <i class="fas fa-star text-orange-400"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">"Le coaching personnalisé vaut vraiment le coup. Mon coach m'a aidé à atteindre mes objectifs bien plus vite que prévu."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white font-bold">YA</div>
+                        <div>
+                            <p class="font-bold text-white">Yacine A.</p>
+                            <p class="text-gray-400 text-sm">Membre depuis 8 mois</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Abonnements -->
+    <section id="abonnements" class="py-20 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-red-500/10 rounded-full blur-3xl"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 bg-orange-500/10 border border-orange-500/30 rounded-full px-4 py-2 mb-6">
+                    <i class="fas fa-tag text-orange-400"></i>
+                    <span class="text-orange-400 text-sm font-semibold">Tarifs transparents</span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 text-white">Choisissez votre <span class="text-gradient">abonnement</span></h2>
+                <div class="accent-line mx-auto mb-6"></div>
+                <p class="text-gray-300 max-w-2xl mx-auto text-lg">Des formules sans surprises, accès illimité aux salles et cours, coaching inclus selon le plan choisi.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <!-- Plan 1 -->
+                <div class="product-card bg-gray-800 shadow-lg rounded-xl overflow-hidden card-hover border border-gray-700 hover:border-orange-400 transition flex flex-col">
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold text-white">Essentiel</h3>
+                            <span class="bg-gray-700 text-orange-400 font-bold py-1 px-3 rounded-full text-sm">Débutant</span>
+                        </div>
+                        <p class="text-gray-300 mb-4">Accès libre à la salle et aux cours fondamentaux pour construire vos bases.</p>
+                        <ul class="text-gray-300 space-y-2 mb-6 list-disc list-inside">
+                            <li>Accès illimité 6j/7</li>
+                            <li>Cours collectifs fondamentaux</li>
+                            <li>Programme d'accueil 30 min</li>
+                            <li>Suivi mensuel basique</li>
+                        </ul>
+                        <button class="w-full mt-auto bg-orange-500 hover:bg-orange-600 text-white font-medium py-2 px-6 rounded-lg transition">Choisir ce plan</button>
+                    </div>
+                </div>
+                
+                <!-- Plan 2 -->
+                <div class="product-card bg-gray-800 shadow-lg rounded-xl overflow-hidden card-hover border border-orange-500 ring-2 ring-orange-400/50 transition flex flex-col">
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold text-white">Performance</h3>
+                            <span class="bg-orange-500 text-white font-bold py-1 px-3 rounded-full text-sm">Populaire</span>
+                        </div>
+                        <p class="text-gray-300 mb-4">Accès complet + coaching régulier pour progresser plus vite et rester motivé.</p>
+                        <ul class="text-gray-300 space-y-2 mb-6 list-disc list-inside">
+                            <li>Accès illimité 7j/7</li>
+                            <li>Tous les cours collectifs</li>
+                            <li>2 bilans & programmes / mois</li>
+                            <li>Suivi nutrition basique</li>
+                        </ul>
+                        <button class="w-full mt-auto bg-orange-500 hover:bg-orange-600 text-white font-medium py-2 px-6 rounded-lg transition">Choisir ce plan</button>
+                    </div>
+                </div>
+                
+                <!-- Plan 3 -->
+                <div class="product-card bg-gray-800 shadow-lg rounded-xl overflow-hidden card-hover border border-gray-700 hover:border-orange-400 transition flex flex-col">
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold text-white">Élite</h3>
+                            <span class="bg-green-600 text-white font-bold py-1 px-3 rounded-full text-sm">Coaching+</span>
+                        </div>
+                        <p class="text-gray-300 mb-4">Accompagnement premium avec coaching privé, nutrition détaillée et suivi hebdomadaire.</p>
+                        <ul class="text-gray-300 space-y-2 mb-6 list-disc list-inside">
+                            <li>Accès complet + séances privées</li>
+                            <li>Coaching personnalisé chaque semaine</li>
+                            <li>Plan nutritionnel adapté</li>
+                            <li>Suivi biométrique et objectifs</li>
+                        </ul>
+                        <button class="w-full mt-auto bg-orange-500 hover:bg-orange-600 text-white font-medium py-2 px-6 rounded-lg transition">Choisir ce plan</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <a href="#contact" class="inline-block bg-orange-500 hover:bg-orange-600 text-white font-medium py-3 px-8 rounded-lg transition">Prendre rendez-vous pour une visite</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section À propos -->
+    <section id="apropos" class="py-20 relative overflow-hidden">
+        <div class="absolute top-1/2 -translate-y-1/2 -left-40 w-80 h-80 bg-orange-500/10 rounded-full blur-3xl"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1549060279-7e168fce7090?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                             alt="Équipe DZ Athlete" class="rounded-3xl shadow-2xl w-full border border-white/10">
+                        <div class="absolute inset-0 rounded-3xl bg-gradient-to-t from-gray-900/40 to-transparent"></div>
+                        
+                        <!-- Experience badge -->
+                        <div class="absolute -bottom-6 -right-6 glass-card p-6 rounded-2xl">
+                            <p class="text-4xl font-bold text-gradient">9+</p>
+                            <p class="text-gray-400">Ans d'expérience</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 lg:pl-8">
+                    <div class="inline-flex items-center gap-2 bg-orange-500/10 border border-orange-500/30 rounded-full px-4 py-2 mb-6">
+                        <i class="fas fa-users text-orange-400"></i>
+                        <span class="text-orange-400 text-sm font-semibold">Notre équipe</span>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6 text-white">Notre équipe & <span class="text-gradient">philosophie</span></h2>
+                    <div class="accent-line mb-6"></div>
+                    <p class="text-gray-300 mb-8 text-lg leading-relaxed">Depuis 2015, DZ Athlete accompagne les sportifs de tous niveaux. Notre équipe de coachs certifiés crée des parcours sur-mesure pour que chacun progresse à son rythme, en toute sécurité.</p>
+                    
+                    <div class="space-y-6 mb-10">
+                        <div class="flex items-start gap-4 glass-card p-4 rounded-2xl">
+                            <div class="bg-gradient-to-br from-orange-500 to-red-500 p-3 rounded-xl flex-shrink-0">
+                                <i class="fas fa-user-check text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1 text-white">Coachs diplômés</h3>
+                                <p class="text-gray-400">Experts en musculation, cardio, mobilité et nutrition pour un suivi complet.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4 glass-card p-4 rounded-2xl">
+                            <div class="bg-gradient-to-br from-orange-500 to-red-500 p-3 rounded-xl flex-shrink-0">
+                                <i class="fas fa-heartbeat text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1 text-white">Accompagnement santé</h3>
+                                <p class="text-gray-400">Bilan forme, prévention des blessures et conseils personnalisés.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4 glass-card p-4 rounded-2xl">
+                            <div class="bg-gradient-to-br from-orange-500 to-red-500 p-3 rounded-xl flex-shrink-0">
+                                <i class="fas fa-people-carry text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1 text-white">Communauté motivante</h3>
+                                <p class="text-gray-400">Challenges, événements et cours collectifs pour rester engagé.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="text-center stat-card p-4 rounded-2xl">
+                            <div class="text-3xl font-bold text-gradient">1500+</div>
+                            <div class="text-gray-400 text-sm">Membres actifs</div>
+                        </div>
+                        <div class="text-center stat-card p-4 rounded-2xl">
+                            <div class="text-3xl font-bold text-gradient">25</div>
+                            <div class="text-gray-400 text-sm">Cours/semaine</div>
+                        </div>
+                        <div class="text-center stat-card p-4 rounded-2xl">
+                            <div class="text-3xl font-bold text-gradient">12</div>
+                            <div class="text-gray-400 text-sm">Disciplines</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Contact -->
+    <section id="contact" class="py-20 relative overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-1 bg-gradient-to-r from-transparent via-orange-500 to-transparent"></div>
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 bg-orange-500/10 border border-orange-500/30 rounded-full px-4 py-2 mb-6">
+                    <i class="fas fa-envelope text-orange-400"></i>
+                    <span class="text-orange-400 text-sm font-semibold">Contact</span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 text-white">Planifiez votre <span class="text-gradient">visite</span></h2>
+                <div class="accent-line mx-auto mb-6"></div>
+                <p class="max-w-2xl mx-auto text-gray-300 text-lg">Questions sur les abonnements ou envie de tester une séance ? Laissez-nous vos coordonnées, on vous rappelle sous 24h.</p>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row gap-8">
+                <div class="lg:w-1/2 mb-12 lg:mb-0 lg:pr-12">
+                    <h3 class="text-2xl font-bold mb-6 text-white">Informations de contact</h3>
+                    
+                    <div class="space-y-6 mb-8">
+                        <div class="flex items-start">
+                            <div class="bg-orange-500 bg-opacity-20 p-3 rounded-full mr-4 flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-orange-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1 text-white">Adresse</h4>
+                                <p class="text-gray-300">123 Rue des Athlètes, Hydra<br>Alger, Algérie</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-orange-500 bg-opacity-20 p-3 rounded-full mr-4 flex-shrink-0">
+                                <i class="fas fa-phone text-orange-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1 text-white">Téléphone</h4>
+                                <p class="text-gray-300">+213 555 123 456<br>+213 21 45 67 89</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-orange-500 bg-opacity-20 p-3 rounded-full mr-4 flex-shrink-0">
+                                <i class="fas fa-envelope text-orange-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1 text-white">Email</h4>
+                                <p class="text-gray-300">contact@dzathlete.dz<br>support@dzathlete.dz</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h4 class="font-bold text-xl mb-4 text-white">Horaires d'ouverture</h4>
+                    <div class="bg-gray-800 p-4 rounded-xl border border-gray-700">
+                        <div class="flex justify-between mb-2 text-gray-300">
+                            <span>Lundi - Vendredi</span>
+                            <span>8:00 - 18:00</span>
+                        </div>
+                        <div class="flex justify-between mb-2 text-gray-300">
+                            <span>Samedi</span>
+                            <span>9:00 - 16:00</span>
+                        </div>
+                        <div class="flex justify-between text-gray-300">
+                            <span>Dimanche</span>
+                            <span>Fermé</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2 glass-card p-8 rounded-3xl">
+                    <h3 class="text-2xl font-bold mb-6 text-white">Envoyez-nous un message</h3>
+                    <p class="mb-6 text-gray-300">Séance d'essai, bilan forme ou abonnement : dites-nous ce dont vous avez besoin et nous fixons un créneau.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block mb-2 font-medium text-white">Votre nom</label>
+                            <div class="bg-gray-700 p-3 rounded-lg text-gray-400">Exemple: Karim Benali</div>
+                        </div>
+                        <div>
+                            <label class="block mb-2 font-medium text-white">Votre téléphone</label>
+                            <div class="bg-gray-700 p-3 rounded-lg text-gray-400">Exemple: +213 XXX XX XX XX</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block mb-2 font-medium text-white">Votre email</label>
+                        <div class="bg-gray-700 p-3 rounded-lg text-gray-400">Exemple: client@exemple.dz</div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block mb-2 font-medium text-white">Votre message</label>
+                        <div class="bg-gray-700 p-3 rounded-lg h-32 text-gray-400">Bonjour, je souhaiterais réserver une séance d'essai...</div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button class="bg-orange-500 hover:bg-orange-600 text-white font-medium py-3 px-8 rounded-lg text-center transition w-full">Demander ma visite</button>
+                        <p class="text-sm mt-4 text-gray-400">Site vitrine : les formulaires ne sont pas encore connectés. Contactez-nous par téléphone pour une réponse immédiate.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 text-gray-100 py-16 border-t border-white/5">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
+                            <i class="fas fa-dumbbell text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-bold text-gradient">DZ Athlete</h1>
+                            <p class="text-xs text-gray-500 tracking-wider uppercase">Elite Fitness Club</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 max-w-md leading-relaxed">Un club où chaque membre progresse avec un coaching humain, une communauté soudée et des équipements modernes.</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-white">Liens rapides</h3>
+                    <div class="flex flex-col space-y-2">
+                        <a href="#accueil" class="text-gray-400 hover:text-orange-400 transition">Accueil</a>
+                        <a href="#sports" class="text-gray-400 hover:text-orange-400 transition">Sports</a>
+                        <a href="#abonnements" class="text-gray-400 hover:text-orange-400 transition">Abonnements</a>
+                        <a href="#apropos" class="text-gray-400 hover:text-orange-400 transition">Équipe</a>
+                        <a href="#contact" class="text-gray-400 hover:text-orange-400 transition">Contact</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-6 text-white">Suivez-nous</h3>
+                    <div class="flex space-x-3 mb-6">
+                        <a href="#" class="w-11 h-11 rounded-xl glass-card hover:bg-orange-500 flex items-center justify-center transition-all duration-300 text-gray-300 hover:text-white hover:scale-110">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-11 h-11 rounded-xl glass-card hover:bg-gradient-to-br hover:from-purple-500 hover:to-pink-500 flex items-center justify-center transition-all duration-300 text-gray-300 hover:text-white hover:scale-110">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-11 h-11 rounded-xl glass-card hover:bg-blue-500 flex items-center justify-center transition-all duration-300 text-gray-300 hover:text-white hover:scale-110">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-11 h-11 rounded-xl glass-card hover:bg-red-600 flex items-center justify-center transition-all duration-300 text-gray-300 hover:text-white hover:scale-110">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                    
+                    <!-- Newsletter -->
+                    <p class="text-gray-400 mb-3">Recevez nos offres</p>
+                    <div class="flex gap-2">
+                        <input type="email" placeholder="Votre email" class="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-2 text-white placeholder-gray-500 focus:outline-none focus:border-orange-500">
+                        <button class="bg-gradient-to-r from-orange-500 to-red-500 px-4 py-2 rounded-xl hover:opacity-90 transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                    <p class="text-gray-500 text-sm">© 2015-2026 DZ Athlete. Tous droits réservés.</p>
+                    <div class="flex items-center gap-2 text-gray-500 text-sm">
+                        <span>Fait avec</span>
+                        <i class="fas fa-heart text-orange-500"></i>
+                        <span>en Algérie 🇩🇿</span>
+                    </div>
+                    <p class="text-gray-600 text-xs">Site vitrine — contactez-nous pour rejoindre le club</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Menu mobile
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Fermer le menu mobile en cliquant sur un lien
+        const mobileLinks = document.querySelectorAll('#mobile-menu a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Animation au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observer les sections
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Ajout de style d'animation
+        const style = document.createElement('style');
+        style.textContent = `
+            .animate-fade-in {
+                animation: fadeIn 1s ease-out;
+            }
+            
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Changement de couleur du header au scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.classList.add('shadow-lg', 'bg-gray-900', 'bg-opacity-95', 'backdrop-blur', 'border-b', 'border-gray-700');
+            } else {
+                header.classList.remove('shadow-lg', 'bg-gray-900', 'bg-opacity-95', 'backdrop-blur', 'border-b', 'border-gray-700');
+            }
+        });
+
+        // Smooth scroll pour les ancres
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
